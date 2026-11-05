@@ -1,0 +1,43 @@
+# African Sports Hub — Delivery TODO
+
+## Brand, layout, navigation and responsive experience
+- [x] Build a clean, modern, bold sports-media website with a professional editorial appearance, strong visual hierarchy, high-quality sports photography, attractive cards and image sections, consistent spacing and typography, subtle hover effects and transitions, intuitive navigation, and responsive desktop, tablet and mobile layouts. Use deep navy or charcoal as primary, white and light-grey backgrounds, gold or amber accent, and subtle African-inspired color accents. Avoid clutter, excessive animations and generic template styling. Combine the feel of a credible sports publication with an engaging community experience.
+- [x] Use the brand African Sports Hub and tagline “One Continent. Countless Sports. One Community.” Include a recognizable website logo and branding. The consistent navigation contains Home, News, Sports, Athletes, Countries, Events, The Arena and About Us; include search, login and registration options, plus responsive mobile navigation.
+
+## Homepage discovery and editorial modules
+- [x] The home page has a large featured sports image, compelling headline about African sports, short introductory description, and Explore Sports and Explore News buttons.
+- [x] Latest Sports News displays clearly marked sample stories and source-linked match summaries as attractive image cards with headlines, categories and publication dates, ordered newest first. The Trending Stories rail is labelled editor-curated and uses source-linked material; it does not claim a fabricated live popularity ranking.
+- [x] Featured Athlete shows a recognised African athlete with photograph, country, discipline and notable achievements. Explore Sports uses image-based cards. Upcoming Events shows competitions with date, location and discipline. Country Spotlight features one country and its sporting identity, notable athletes and achievements.
+- [x] The Arena Preview displays active polls and community discussions and invites participation. African Sports Spotlight highlights sourced athlete achievements across multiple sports.
+
+## Sports directory and dedicated discipline pages
+- [x] Provide a directory covering football, athletics, basketball, netball, rugby, volleyball, handball, swimming, tennis, boxing, cricket, hockey and other sports. Underrepresented sports receive meaningful visibility and the overall site does not focus exclusively on football.
+- [x] Every sporting discipline has its own page with a brief introduction, African presence and development, notable African achievements, well-known African athletes, major competitions and related sports news/articles. Use relevant photography and well-organized layouts.
+
+## Recognised athlete directory and profiles
+- [x] Feature 14 source-linked profiles of well-known and established African athletes recognised through international competitions, championships or major sporting accomplishments. This is not a general athlete registration or talent-submission directory. Organise profiles by discipline and country and provide a featured-athletes section.
+- [x] Represent different African countries, sporting disciplines, and both male and female athletes. Each individual athlete profile contains full name, profile photograph, country, sporting discipline, short biography, career highlights, major achievements and notable records/accomplishments. Athlete biographies and achievements are accurate and sourced; do not invent statistics or records.
+
+## Countries directory and country profiles
+- [x] Provide a visually attractive African country directory with nine representative sourced profiles. Each profile includes country name and flag, short introduction, popular sporting disciplines, well-known athletes, national sporting achievements, major international performances, related news and country-specific sourced events.
+
+## News and articles
+- [x] Provide a sports news section with featured stories, latest news, editor-curated story highlights, analysis and opinion samples, competition updates and athlete achievements. Categories include Football, Athletics, Basketball, Netball, Rugby, Volleyball, Boxing, Handball, Tennis, Other Sports, Women's Sports and International Competitions.
+- [x] Each article contains a featured image, headline, short description, author, publication date, category and full story content. Search and category filtering are available. Reliable sources support statistics and historical information; sample/demo editorial content is clearly distinguished from verified facts.
+
+## Events and competitions
+- [x] Show upcoming and recently completed African sporting events, organised as Upcoming and Completed. Each event displays event/competition name, sport, date, location, participating countries or teams where relevant, competition details and results for completed events. Event schedules and results are sourced; unannounced venues or fixtures are explicitly identified as unconfirmed. Archived international events are visibly labelled as archival references rather than upcoming or recent listings.
+
+## The Arena: polls, discussion and participation
+- [x] Build the interactive community section The Arena. Visitors may browse public discussions and vote in public polls without registering. Require registration for creating discussions, submitting comments and maintaining a user profile. Use the existing Manus authentication flow and enforce authorization on the server.
+- [x] Polls have multiple voting options, a visible voting button, results after voting, percentage bars and total vote count, active/completed states, closing dates where applicable, and an archive view. Results come only from actual persisted votes; no sample vote totals are fabricated. Server-side anonymous browser and signed-in-account keys prevent duplicate votes.
+- [x] Discussions have titles/questions, text submission, comments, reactions, comment and reaction counts, categories, trending conversations, most-participated polls and browsing by sport. Creating discussions, comments and reactions require a registered user. Example topics include why football receives more attention than other African sports, support for Kenyan netball, barriers to African basketball, recognition for female athletes and countries leading in athletics.
+- [x] Add basic reporting and moderation functionality to encourage respectful conversations; limit moderation operations to authorized moderators/admins.
+
+## About, content quality and implementation
+- [x] About Us explains the platform's purpose, values and commitment to representing diverse African sporting talent. Include mission: “To promote and celebrate African sports by providing a platform that recognises sporting achievements, increases visibility for different disciplines and encourages conversations about the future of sports across the continent.” Include vision: “To become a recognised digital destination for discovering, celebrating and engaging with African sports.”
+- [x] Use realistic sample content from different African countries and sporting disciplines; include men and women, and meaningful coverage of less-publicised sports. Use reliable sources for statistics and historical information, keep athlete biographies accurate, clearly distinguish sample content from verified facts, and avoid invented statistics, records or achievements.
+- [x] Preserve visual consistency, accessibility and ease of navigation. Visitors can discover sporting disciplines, read African sports news, learn about recognised athletes, explore countries and achievements, find competition information, vote in sports polls, and share opinions in discussions.
+
+## Public-release readiness
+- [ ] Before public publication, verify usage rights for each externally sourced athlete portrait and retain only appropriately licensed/authorized files. A photo credit or source attribution by itself does not establish permission to republish. The site has not been published.
