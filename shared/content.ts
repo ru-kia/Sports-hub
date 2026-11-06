@@ -13,6 +13,7 @@ export type Athlete = {
   id: string;
   name: string;
   country: string;
+  countryLabel?: string;
   flag: string;
   sport: string;
   role: string;
@@ -23,6 +24,7 @@ export type Athlete = {
   achievements: string[];
   sourceTitle: string;
   sourceUrl: string;
+  additionalSources?: { title: string; url: string }[];
 };
 
 export type Country = {
@@ -296,6 +298,59 @@ export const ATHLETES: Athlete[] = [
     sourceUrl: "https://www.fiba.basketball/en/events/fiba-womens-afrobasket-2025/news/okonkwo-wins-back-to-back-mvp-award-headlines-2025-womens-afrobasket-all",
   },
   {
+    id: "madina-okot",
+    name: "Madina Okot",
+    country: "Kenya",
+    flag: "🇰🇪",
+    sport: "Basketball",
+    role: "Center",
+    image: "/manus-storage/3fRYITL8TJrT_88f9d47d.png",
+    imageAlt: "Kenyan WNBA center Madina Okot in her official Atlanta Dream portrait",
+    imageCredit: "WNBA",
+    introduction: "The Kenyan center was selected 13th overall by the Atlanta Dream in the 2026 WNBA Draft. FIBA notes she was the first Kenyan selected in the first round; two other Kenyans had been drafted before her.",
+    achievements: ["Selected 13th overall in the 2026 WNBA Draft by the Atlanta Dream.", "Became the first Kenyan chosen in the first round of the WNBA Draft; she was not the first Kenyan ever drafted."],
+    sourceTitle: "FIBA: Madina Okot is the first Kenyan drafted in the first round",
+    sourceUrl: "https://about.fiba.basketball/en/news/madina-okot-the-first-kenyan-drafted-in-the-1st-round-of-the-wnba",
+    additionalSources: [
+      { title: "Madina Okot — official WNBA profile", url: "https://www.wnba.com/player/1643431/madina-okot/profile" },
+      { title: "Atlanta Dream: 2026 WNBA Draft picks", url: "https://dream.wnba.com/news/atlanta-dream-targets-size-versatility-and-international-experience-with-three-picks-in-the-2026-wnba-draft" },
+    ],
+  },
+  {
+    id: "nneka-ogwumike",
+    name: "Nneka Ogwumike",
+    country: "Nigeria",
+    countryLabel: "Nigerian-American",
+    flag: "🇳🇬",
+    sport: "Basketball",
+    role: "WNBA forward",
+    image: "/manus-storage/nneka-ogwumike_fe464469.png",
+    imageAlt: "Nigerian-American WNBA forward Nneka Ogwumike in a player portrait",
+    imageCredit: "WNBA",
+    introduction: "Nigerian-American WNBA forward Nneka Ogwumike was the 2012 No. 1 draft pick, the 2016 league MVP and a 2016 WNBA champion. Her parents were born in Nigeria; her profile distinguishes that heritage from her U.S. national-team career.",
+    achievements: ["Selected No. 1 overall in the 2012 WNBA Draft and named WNBA Rookie of the Year.", "Won WNBA MVP and the league championship in 2016."],
+    sourceTitle: "USA Basketball: Family and Basketball Inseparable for Nneka Ogwumike",
+    sourceUrl: "https://www.usab.com/news/2019/10/wnt-nneka-ogwumike-feature",
+    additionalSources: [{ title: "Nneka Ogwumike — official WNBA profile", url: "https://www.wnba.com/player/203014/nneka-ogwumike/profile" }],
+  },
+  {
+    id: "arike-ogunbowale",
+    name: "Arike Ogunbowale",
+    country: "Nigeria",
+    countryLabel: "Nigerian-American",
+    flag: "🇳🇬",
+    sport: "Basketball",
+    role: "WNBA guard",
+    image: "/manus-storage/arike-ogunbowale_b369ef22.jpg",
+    imageAlt: "Nigerian-American WNBA guard Arike Ogunbowale in a player portrait",
+    imageCredit: "WNBA",
+    introduction: "Nigerian-American WNBA guard Arike Ogunbowale was the 2020 league scoring champion and a two-time WNBA All-Star Game MVP. She has spoken about the Nigerian heritage she grew up with.",
+    achievements: ["Led the WNBA in scoring in 2020 and was named to the All-WNBA First Team.", "Won WNBA All-Star Game MVP in 2021 and 2024."],
+    sourceTitle: "Arike Ogunbowale — official WNBA career biography",
+    sourceUrl: "https://www.wnba.com/player/1629481/arike-ogunbowale/bio",
+    additionalSources: [{ title: "NBC Sports: Arike Ogunbowale's Nigerian heritage", url: "https://www.nbcsports.com/wnba/news/dallas-wings-arike-ogunbowale-leading-by-example-with-nigerian-heritage-at-heart" }],
+  },
+  {
     id: "mwai-kumwenda",
     name: "Mwai Kumwenda",
     country: "Malawi",
@@ -427,7 +482,7 @@ export const COUNTRIES: Country[] = [
     imageAlt: "Kenyan runners competing on a track",
     introduction: "A country whose athletes have long drawn global attention to track and road running. Explore the people and disciplines shaping Kenya's sporting identity.",
     sports: ["Athletics", "Football", "Rugby", "Volleyball", "Netball"],
-    athleteIds: ["faith-kipyegon"],
+    athleteIds: ["faith-kipyegon", "madina-okot"],
     achievements: ["Faith Kipyegon won her third successive Olympic 1500m title at Paris 2024."],
     sourceTitle: "World Athletics: Faith Kipyegon's third successive Olympic 1500m title",
     sourceUrl: "https://worldathletics.org/competitions/olympic-games/la28/news/article/paris-2024-olympics-report-women-1500m",
@@ -497,7 +552,7 @@ export const COUNTRIES: Country[] = [
     imageAlt: "African women basketball players competing on an indoor court",
     introduction: "Nigeria's sporting stories reach across team and individual sports, from basketball and football to athletics and boxing.",
     sports: ["Basketball", "Football", "Athletics", "Boxing", "Cricket"],
-    athleteIds: ["amy-okonkwo"],
+    athleteIds: ["amy-okonkwo", "nneka-ogwumike", "arike-ogunbowale"],
     achievements: ["Nigerian basketball player Amy Okonkwo was named Most Valuable Player at the 2025 FIBA Women's AfroBasket."],
     sourceTitle: "FIBA: Amy Okonkwo wins back-to-back Women's AfroBasket MVP awards",
     sourceUrl: "https://www.fiba.basketball/en/events/fiba-womens-afrobasket-2025/news/okonkwo-wins-back-to-back-mvp-award-headlines-2025-womens-afrobasket-all",
@@ -1027,6 +1082,62 @@ export const POLLS = [
     category: "Across sports",
     question: "What best shows a country's sporting progress?",
     options: ["More youth pathways", "Better facilities", "Broader sports coverage", "Stronger international results"],
+    status: "active" as const,
+    closesAt: null as string | null,
+  },
+  {
+    id: "basketball-youth-pathways",
+    category: "Basketball",
+    question: "What would help the next generation of African basketball players most?",
+    options: ["More youth academies", "Better coaching", "More regular competition", "Scholarships and travel support"],
+    status: "active" as const,
+    closesAt: null as string | null,
+  },
+  {
+    id: "womens-basketball-leagues",
+    category: "Women's sports",
+    question: "Which change would most strengthen women's basketball leagues in Africa?",
+    options: ["More investment", "Longer seasons", "More media coverage", "Better player development"],
+    status: "active" as const,
+    closesAt: null as string | null,
+  },
+  {
+    id: "basketball-fans",
+    category: "Basketball",
+    question: "What would bring more fans to African basketball?",
+    options: ["More televised games", "Accessible tickets", "Stronger local rivalries", "More community events"],
+    status: "active" as const,
+    closesAt: null as string | null,
+  },
+  {
+    id: "global-pathways",
+    category: "Across sports",
+    question: "What is the biggest barrier to African athletes reaching global leagues?",
+    options: ["Scouting access", "Funding and travel", "Coaching opportunities", "Media visibility"],
+    status: "active" as const,
+    closesAt: null as string | null,
+  },
+  {
+    id: "girls-community-sport",
+    category: "Women's sports",
+    question: "What would make it easier for girls to stay in sport?",
+    options: ["Safe local facilities", "More girls' teams", "Supportive coaching", "Better school pathways"],
+    status: "active" as const,
+    closesAt: null as string | null,
+  },
+  {
+    id: "african-sports-media",
+    category: "Across sports",
+    question: "Which change would most improve coverage of African sports?",
+    options: ["More local reporting", "More live broadcasts", "More women's sport coverage", "More stories beyond football"],
+    status: "active" as const,
+    closesAt: null as string | null,
+  },
+  {
+    id: "continental-club-competition",
+    category: "Across sports",
+    question: "What would help more African fans follow continental club competitions?",
+    options: ["A clearer calendar", "More regional tournaments", "Better broadcast access", "Stronger club partnerships"],
     status: "active" as const,
     closesAt: null as string | null,
   },

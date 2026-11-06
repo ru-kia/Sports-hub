@@ -8,7 +8,7 @@ import SiteShell from "./components/SiteShell";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import ArenaPage from "./pages/Arena";
-import { AboutPage, ArticleDetailPage, AthleteDetailPage, CountryDetailPage, ProfilePage, SportDetailPage } from "./pages/Profiles";
+import { AboutPage, ArticleDetailPage, AthleteDetailPage, CountryDetailPage, SportDetailPage } from "./pages/Profiles";
 import { AthletesPage, CountriesPage, EventsPage, NewsPage, SearchPage, SportsPage } from "./pages/Directories";
 
 const PAGE_META: Record<string, { title: string; description: string }> = {
@@ -18,9 +18,8 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
   "/athletes": { title: "Recognised African Athletes | African Sports Hub", description: "Read verified profiles of established athletes from across Africa." },
   "/countries": { title: "African Countries & Sport | African Sports Hub", description: "Explore countries and their sporting identities across Africa." },
   "/events": { title: "African Sports Events & Competitions | African Sports Hub", description: "Upcoming dates and verified completed event results." },
-  "/arena": { title: "The Arena | Polls & Discussions | African Sports Hub", description: "Vote in sports polls and browse African sports discussions." },
+  "/arena": { title: "The Arena | Polls & Discussions | African Sports Hub", description: "Vote in sports polls and browse African sports discussions without an account." },
   "/about": { title: "About African Sports Hub", description: "Our mission and vision for celebrating African sport." },
-  "/profile": { title: "Community Profile | African Sports Hub", description: "Maintain your African Sports Hub community profile." },
   "/search": { title: "Search | African Sports Hub", description: "Search sports, countries, profiles, stories and events." },
 };
 
@@ -58,7 +57,6 @@ function Router() {
       <Route path="/arena" component={() => <Wrapped><ArenaPage /></Wrapped>} />
       <Route path="/about" component={() => <Wrapped><AboutPage /></Wrapped>} />
       <Route path="/search" component={() => <Wrapped><SearchPage /></Wrapped>} />
-      <Route path="/profile" component={() => <Wrapped><ProfilePage /></Wrapped>} />
       <Route path="/404" component={() => <Wrapped><NotFound /></Wrapped>} />
       <Route component={() => <Wrapped><NotFound /></Wrapped>} />
     </Switch>

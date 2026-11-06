@@ -1,9 +1,6 @@
 import { int, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 
-/**
- * Core user table backing Manus OAuth. Community data references these real
- * application users and is never authored under an invented development identity.
- */
+/** Core user table backing the administrator-only moderation login. */
 export const users = mysqlTable("users", {
   id: int("id").autoincrement().primaryKey(),
   openId: varchar("openId", { length: 64 }).notNull().unique(),
@@ -14,15 +11,6 @@ export const users = mysqlTable("users", {
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
-});
-
-export const hubMemberProfiles = mysqlTable("hub_member_profiles", {
-  userId: int("userId").primaryKey().references(() => users.id, { onDelete: "cascade" }),
-  bio: varchar("bio", { length: 280 }).notNull().default(""),
-  country: varchar("country", { length: 64 }),
-  favoriteSport: varchar("favoriteSport", { length: 64 }),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
 
 /** Poll questions/options are editorial definitions. This table stores only moderator state. */
@@ -39,7 +27,7 @@ export const hubPollVotes = mysqlTable("hub_poll_votes", {
   optionId: varchar("optionId", { length: 100 }).notNull(),
   /** One-way hash of a high-entropy, HTTP-only browser token; raw tokens are not stored. */
   voterHash: varchar("voterHash", { length: 64 }).notNull(),
-  /** Optional one-way account hash; the unique index deduplicates signed-in votes across devices. */
+  /** Retained for schema compatibility; the public site no longer writes account-linked votes. */
   accountHash: varchar("accountHash", { length: 64 }),
   userId: int("userId").references(() => users.id, { onDelete: "set null" }),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
@@ -50,7 +38,10 @@ export const hubPollVotes = mysqlTable("hub_poll_votes", {
 
 export const hubDiscussions = mysqlTable("hub_discussions", {
   id: int("id").autoincrement().primaryKey(),
-  authorId: int("authorId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  /** New public posts are anonymous; this nullable relation is legacy-only. */
+  authorId: int("authorId").references(() => users.id, { onDelete: "set null" }),
+  /** One-way hash of a random HTTP-only browser token; never a name or account ID. */
+  visitorHash: varchar("visitorHash", { length: 64 }).notNull(),
   title: varchar("title", { length: 160 }).notNull(),
   body: text("body").notNull(),
   category: varchar("category", { length: 64 }).notNull(),
@@ -63,7 +54,8 @@ export const hubDiscussions = mysqlTable("hub_discussions", {
 export const hubDiscussionComments = mysqlTable("hub_discussion_comments", {
   id: int("id").autoincrement().primaryKey(),
   discussionId: int("discussionId").notNull().references(() => hubDiscussions.id, { onDelete: "cascade" }),
-  authorId: int("authorId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  authorId: int("authorId").references(() => users.id, { onDelete: "set null" }),
+  visitorHash: varchar("visitorHash", { length: 64 }).notNull(),
   body: varchar("body", { length: 1000 }).notNull(),
   status: mysqlEnum("status", ["active", "hidden"]).default("active").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
@@ -73,16 +65,19 @@ export const hubDiscussionComments = mysqlTable("hub_discussion_comments", {
 export const hubDiscussionReactions = mysqlTable("hub_discussion_reactions", {
   id: int("id").autoincrement().primaryKey(),
   discussionId: int("discussionId").notNull().references(() => hubDiscussions.id, { onDelete: "cascade" }),
-  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  userId: int("userId").references(() => users.id, { onDelete: "set null" }),
+  visitorHash: varchar("visitorHash", { length: 64 }).notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 }, (table) => ({
   oneReactionPerUserAndDiscussion: uniqueIndex("hub_discussion_reaction_user_uniq").on(table.discussionId, table.userId),
+  oneReactionPerVisitorAndDiscussion: uniqueIndex("hub_discussion_reaction_visitor_uniq").on(table.discussionId, table.visitorHash),
 }));
 
 export const hubDiscussionReports = mysqlTable("hub_discussion_reports", {
   id: int("id").autoincrement().primaryKey(),
   discussionId: int("discussionId").notNull().references(() => hubDiscussions.id, { onDelete: "cascade" }),
-  reporterId: int("reporterId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  reporterId: int("reporterId").references(() => users.id, { onDelete: "set null" }),
+  visitorHash: varchar("visitorHash", { length: 64 }).notNull(),
   reason: varchar("reason", { length: 240 }).notNull(),
   status: mysqlEnum("status", ["open", "reviewed", "action_taken"]).default("open").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
@@ -90,6 +85,7 @@ export const hubDiscussionReports = mysqlTable("hub_discussion_reports", {
   resolvedBy: int("resolvedBy").references(() => users.id, { onDelete: "set null" }),
 }, (table) => ({
   oneReportPerMemberAndDiscussion: uniqueIndex("hub_discussion_report_user_uniq").on(table.discussionId, table.reporterId),
+  oneReportPerVisitorAndDiscussion: uniqueIndex("hub_discussion_report_visitor_uniq").on(table.discussionId, table.visitorHash),
 }));
 
 export type User = typeof users.$inferSelect;

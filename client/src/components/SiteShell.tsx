@@ -1,9 +1,6 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, LogIn, Menu, Search, X } from "lucide-react";
-import { toast } from "sonner";
+import { ArrowRight, Menu, Search, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
-import { startLogin } from "@/const";
-import { trpc } from "@/lib/trpc";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -25,14 +22,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const auth = trpc.auth.me.useQuery(undefined, { retry: false, staleTime: 30_000 });
-  const logout = trpc.auth.logout.useMutation({ onSuccess: () => { auth.refetch(); toast.success("You are signed out."); } });
-  const user = auth.data;
 
-  const goLogin = () => {
-    try { startLogin(); }
-    catch (error) { toast.error(error instanceof Error ? error.message : "Sign-in is not available right now."); }
-  };
   const runSearch = (event: React.FormEvent) => {
     event.preventDefault();
     const term = query.trim();
@@ -53,12 +43,11 @@ export default function SiteShell({ children }: { children: ReactNode }) {
           </nav>
           <div className="header-actions">
             <button className="icon-button search-toggle" type="button" aria-label="Search" aria-expanded={searchOpen} onClick={() => setSearchOpen(!searchOpen)}><Search size={19} /></button>
-            {user ? <div className="account-menu"><Link href="/profile" className="account-chip"><span className="account-avatar">{(user.name || user.email || "A").slice(0, 1).toUpperCase()}</span><span className="account-name">{user.name || "My profile"}</span></Link><button className="quiet-button logout-button" onClick={() => logout.mutate()} disabled={logout.isPending}>Sign out</button></div> : <button className="header-signin" onClick={goLogin}><LogIn size={15} /> Sign in <span className="register-divider">/</span> Join</button>}
             <button className="icon-button mobile-menu-toggle" type="button" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)}>{mobileOpen ? <X size={21} /> : <Menu size={21} />}</button>
           </div>
         </div>
         <div className={`search-panel ${searchOpen ? "open" : ""}`} aria-hidden={!searchOpen}><form className="shell-width search-form" onSubmit={runSearch}><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search a sport, country, athlete or story" aria-label="Search African Sports Hub" disabled={!searchOpen} /><button type="submit" disabled={!searchOpen}>Search <ArrowRight size={15} /></button></form></div>
-        <nav className={`mobile-nav ${mobileOpen ? "open" : ""}`} aria-label="Mobile navigation">{navItems.map((item) => <Link key={item.href} href={item.href} className="mobile-nav-link" onClick={closeMenu}>{item.label}<ArrowRight size={15} /></Link>)}<button className="mobile-login" onClick={() => { closeMenu(); user ? logout.mutate() : goLogin(); }}>{user ? "Sign out" : "Sign in / Register"}</button></nav>
+        <nav className={`mobile-nav ${mobileOpen ? "open" : ""}`} aria-label="Mobile navigation">{navItems.map((item) => <Link key={item.href} href={item.href} className="mobile-nav-link" onClick={closeMenu}>{item.label}<ArrowRight size={15} /></Link>)}</nav>
       </header>
       <main>{children}</main>
       <footer className="site-footer">
