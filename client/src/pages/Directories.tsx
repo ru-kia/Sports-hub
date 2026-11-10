@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { ArrowDownWideNarrow, ArrowRight, ArrowUpRight, CalendarDays, MapPin, Search, Trophy } from "lucide-react";
 import { Link } from "wouter";
-import { ATHLETES, CATEGORIES, COUNTRIES, EVENTS, SPORTS, STORIES } from "@shared/content";
+import { ATHLETES, CATEGORIES, COUNTRIES, EVENTS, getSportingEventStatus, SPORTS, STORIES } from "@shared/content";
 import { Breadcrumbs, Photo, SectionHeading, Tag } from "@/components/Editorial";
 
 function DirectoryLead({ kicker, title, summary }: { kicker: string; title: ReactNode; summary: string }) {
@@ -73,14 +73,16 @@ export function CountriesPage() {
 }
 
 function EventCard({ event, index }: { event: (typeof EVENTS)[number]; index: number }) {
-  return <article className="event-card"><div className="event-card-date"><CalendarDays size={18} /><span>{event.date}</span><small>{String(index + 1).padStart(2, "0")}</small></div><div className="event-card-content"><div className="event-card-meta"><Tag tone={event.status === "upcoming" ? "amber" : "dark"}>{event.sport}</Tag><span className={`event-status status-${event.status}`}>{event.status === "upcoming" ? "UPCOMING" : "COMPLETED"}</span></div><h2>{event.name}</h2><p className="event-location"><MapPin size={14} />{event.location}</p><p className="event-details-copy">{event.details}</p>{event.participants && <p className="event-participants"><b>Teams:</b> {event.participants}</p>}{event.result && <div className="event-result"><Trophy size={16} /><span><b>Result</b>{event.result}</span></div>}<a className="source-link" href={event.sourceUrl} target="_blank" rel="noreferrer">Source: {event.sourceTitle} <ArrowUpRight size={13} /></a>{event.dateSourceUrl && event.dateSourceTitle && <a className="source-link event-date-source" href={event.dateSourceUrl} target="_blank" rel="noreferrer">Official schedule: {event.dateSourceTitle} <ArrowUpRight size={13} /></a>}</div><span className="event-card-arrow" aria-hidden="true"><ArrowUpRight size={18} /></span></article>;
+  const status = getSportingEventStatus(event);
+  return <article className="event-card"><div className="event-card-date"><CalendarDays size={18} /><span>{event.date}</span><small>{String(index + 1).padStart(2, "0")}</small></div><div className="event-card-content"><div className="event-card-meta"><Tag tone={status === "completed" ? "dark" : "amber"}>{event.sport}</Tag><span className={`event-status status-${status}`}>{status === "upcoming" ? "UPCOMING" : status === "in-progress" ? "IN PROGRESS" : "COMPLETED"}</span></div><h2>{event.name}</h2><p className="event-location"><MapPin size={14} />{event.location}</p><p className="event-details-copy">{event.details}</p>{event.participants && <p className="event-participants"><b>Teams:</b> {event.participants}</p>}{event.result && <div className="event-result"><Trophy size={16} /><span><b>Result</b>{event.result}</span></div>}<a className="source-link" href={event.sourceUrl} target="_blank" rel="noreferrer">Source: {event.sourceTitle} <ArrowUpRight size={13} /></a>{event.dateSourceUrl && event.dateSourceTitle && <a className="source-link event-date-source" href={event.dateSourceUrl} target="_blank" rel="noreferrer">Official schedule: {event.dateSourceTitle} <ArrowUpRight size={13} /></a>}</div><span className="event-card-arrow" aria-hidden="true"><ArrowUpRight size={18} /></span></article>;
 }
 
 export function EventsPage() {
-  const [view, setView] = useState("Upcoming");
-  const events = EVENTS.filter((item) => item.status === (view === "Upcoming" ? "upcoming" : "completed"));
+  const statusByView = { Upcoming: "upcoming", "In progress": "in-progress", Completed: "completed" } as const;
+  const [view, setView] = useState<keyof typeof statusByView>("Upcoming");
+  const events = EVENTS.filter((item) => getSportingEventStatus(item) === statusByView[view]);
   return <div className="page-wrap"><div className="shell-width"><DirectoryLead kicker="Events & competitions" title={<>Every game has <em>a date.</em></>} summary="A calendar of African competition and the international stages where African athletes compete. Published schedules and results link to their official organizers." />
-    <div className="event-directory-head"><div className="event-view-tabs" role="tablist" aria-label="Event status">{["Upcoming", "Completed"].map((item) => <button key={item} role="tab" aria-selected={view === item} className={view === item ? "selected" : ""} onClick={() => setView(item)}>{item}<span>{EVENTS.filter((event) => event.status === (item === "Upcoming" ? "upcoming" : "completed")).length.toString().padStart(2, "0")}</span></button>)}</div><div className="event-disclaimer"><ArrowDownWideNarrow size={14} />Dates and host details subject to organizer updates.</div></div>
+    <div className="event-directory-head"><div className="event-view-tabs" role="tablist" aria-label="Event status">{(["Upcoming", "In progress", "Completed"] as const).map((item) => <button key={item} role="tab" aria-selected={view === item} className={view === item ? "selected" : ""} onClick={() => setView(item)}>{item}<span>{EVENTS.filter((event) => getSportingEventStatus(event) === statusByView[item]).length.toString().padStart(2, "0")}</span></button>)}</div><div className="event-disclaimer"><ArrowDownWideNarrow size={14} />Dates and host details subject to organizer updates.</div></div>
     <div className="event-list">{events.map((event, index) => <EventCard key={event.id} event={event} index={index} />)}</div>
     {events.length === 0 && <EmptyResults title="No events in this view yet" description="The calendar will grow as verified dates and results become available." />}
     <div className="source-note">Always confirm travel, ticketing and match details with the official organizer.</div>

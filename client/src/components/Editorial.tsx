@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
+import { assetUrl } from "@/lib/assets";
 
 export function SectionHeading({ kicker, title, description, href, linkLabel }: { kicker?: string; title: ReactNode; description?: string; href?: string; linkLabel?: string }) {
   return (
@@ -24,5 +25,5 @@ export function Breadcrumbs({ items }: { items: Array<{ label: string; href?: st
 }
 
 export function Photo({ src, alt, className = "", loading = "lazy" }: { src: string; alt: string; className?: string; loading?: "eager" | "lazy" }) {
-  return <img className={className} src={src} alt={alt} loading={loading} decoding="async" />;
+  return <img className={className} src={assetUrl(src)} alt={alt} loading={loading} decoding="async" />;
 }

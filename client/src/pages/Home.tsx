@@ -1,14 +1,12 @@
 import { ArrowDownRight, ArrowRight, ArrowUpRight, CalendarDays, MapPin, MessageCircle, Trophy, Vote } from "lucide-react";
 import { Link } from "wouter";
-import { ATHLETES, ATHLETE_HIGHLIGHTS, COUNTRIES, DISCUSSION_PROMPTS, EVENTS, POLLS, SPORTS, STORIES } from "@shared/content";
+import { ATHLETES, ATHLETE_HIGHLIGHTS, COUNTRIES, DISCUSSION_PROMPTS, EVENTS, getSportingEventStatus, POLLS, SPORTS, STORIES } from "@shared/content";
 import { Photo, SectionHeading, Tag } from "@/components/Editorial";
-import { trpc } from "@/lib/trpc";
+import { assetUrl } from "@/lib/assets";
 
-const HERO_IMAGE = "/manus-storage/async-images/HqLzF9C0xMiE4tgKyCEzf4/image-1.webp";
+const HERO_IMAGE = "/images/hqlzf9c0xmie4tgkycezf4-image-1-34d042f7.webp";
 
 export default function Home() {
-  const pollQuery = trpc.community.polls.list.useQuery(undefined, { retry: false });
-  const discussionQuery = trpc.community.discussions.list.useQuery(undefined, { retry: false });
   const lead = STORIES[0]!;
   const featureAthlete = ATHLETES[0]!;
   const spotCountry = COUNTRIES[0]!;
@@ -17,15 +15,8 @@ export default function Home() {
   const sportPreview = ["athletics", "basketball", "netball", "rugby", "swimming", "tennis", "volleyball", "handball"]
     .map((id) => SPORTS.find((item) => item.id === id)!)
     .filter(Boolean);
-  const event = EVENTS.find((item) => item.status === "upcoming") ?? EVENTS[0]!;
-  const dynamicPoll = pollQuery.data?.filter((item) => item.status === "active").sort((a, b) => b.totalVotes - a.totalVotes)[0];
-  const poll = dynamicPoll ? {
-    question: dynamicPoll.question,
-    options: dynamicPoll.options.map((item) => item.option),
-    totalVotes: dynamicPoll.totalVotes,
-  } : { question: POLLS[0]!.question, options: POLLS[0]!.options, totalVotes: 0 };
-  const trendingDiscussion = [...(discussionQuery.data ?? [])]
-    .sort((a, b) => b.commentCount + b.reactionCount - (a.commentCount + a.reactionCount))[0];
+  const event = EVENTS.find((item) => getSportingEventStatus(item) === "upcoming") ?? EVENTS[0]!;
+  const poll = POLLS[0]!;
   const eventDateParts = event.date.split(" ");
   const eventFirstDay = eventDateParts[0]?.split(/[–-]/)[0] ?? "TBA";
   const eventMonth = eventDateParts[1] ?? "DATE";
@@ -35,7 +26,7 @@ export default function Home() {
 
   return <>
     <section className="hero-section">
-      <div className="hero-art" style={{ backgroundImage: `linear-gradient(90deg, rgba(9,18,31,.97) 0%, rgba(9,18,31,.85) 34%, rgba(9,18,31,.15) 100%), url("${HERO_IMAGE}")` }} />
+      <div className="hero-art" style={{ backgroundImage: `linear-gradient(90deg, rgba(9,18,31,.97) 0%, rgba(9,18,31,.85) 34%, rgba(9,18,31,.15) 100%), url("${assetUrl(HERO_IMAGE)}")` }} />
       <div className="hero-lines" aria-hidden="true" />
       <div className="hero-content shell-width">
         <div className="eyebrow eyebrow-gold"><span className="eyebrow-mark" />SPORT IS BIGGER THAN ONE GAME</div>
@@ -90,10 +81,10 @@ export default function Home() {
     <section className="section-block shell-width event-section">
       <div className="event-section-head"><SectionHeading kicker="MARK YOUR CALENDAR" title="The next big moments." description="Dates, venues and details linked to official organizers." href="/events" linkLabel="Full events calendar" /><div className="event-date-mark"><CalendarDays size={18} /><span>UP NEXT</span></div></div>
       <Link href="/events" className="event-feature"><div className="event-time"><span>{eventMonth.slice(0, 3).toUpperCase()}</span><b>{eventFirstDay}</b><small>{eventYear}</small></div><div className="event-info"><Tag tone="amber">{event.sport}</Tag><h3>{event.name}</h3><p><MapPin size={14} /> {event.location}</p><span className="event-details">{event.date} <i /> {event.details.slice(0, 110)}{event.details.length > 110 ? "…" : ""}</span></div><span className="event-arrow"><ArrowUpRight size={20} /></span></Link>
-      <div className="event-secondary">{EVENTS.filter((item) => item.status === "upcoming").slice(1).map((item) => <Link href="/events" key={item.id} className="event-secondary-card"><span className="event-mini-date">{item.date}</span><b>{item.name}</b><span>{item.location}</span><ArrowUpRight size={16} /></Link>)}</div>
+      <div className="event-secondary">{EVENTS.filter((item) => getSportingEventStatus(item) === "upcoming").slice(1).map((item) => <Link href="/events" key={item.id} className="event-secondary-card"><span className="event-mini-date">{item.date}</span><b>{item.name}</b><span>{item.location}</span><ArrowUpRight size={16} /></Link>)}</div>
     </section>
 
-    <section className="arena-preview-section"><div className="shell-width arena-preview-grid"><div className="arena-intro"><div className="eyebrow eyebrow-gold"><span className="eyebrow-mark" />THE ARENA</div><h2>More than a<br /><em>spectator sport.</em></h2><p>Your vote. Your view. The conversation is open. Join fans across Africa and put your perspective in play.</p><Link className="button-primary" href="/arena">Enter The Arena <ArrowRight size={15} /></Link><div className="arena-activity"><Vote size={16} /><span>{pollQuery.isError ? "Community polls" : "Open polls"}</span><i /><MessageCircle size={16} /><span>Open conversations</span></div></div><div className="arena-poll-card"><div className="poll-card-top"><span className="poll-live"><i /> OPEN POLL</span><span>{dynamicPoll ? `${poll.totalVotes} VOTES` : "COMMUNITY POLL"}</span></div><h3>{poll.question}</h3><p>Have your say. Results appear after you vote.</p><div className="poll-preview-options">{poll.options.slice(0, 3).map((option) => <span key={option}>{option}</span>)}</div><Link href="/arena" className="poll-vote-link">Vote in the poll <ArrowRight size={15} /></Link><span className="poll-question-number">?</span></div><div className="arena-discussion-teaser"><span className="discussion-label">{trendingDiscussion ? "TRENDING MEMBER DISCUSSION" : "EDITORIAL DISCUSSION STARTER"}</span><b>{trendingDiscussion?.title ?? prompt.title}</b><span>{trendingDiscussion ? `${trendingDiscussion.reactionCount} reactions · ${trendingDiscussion.commentCount} comments` : "Browse public discussions and vote without an account."}</span><Link href="/arena">Join the conversation <ArrowRight size={15} /></Link></div></div></section>
+    <section className="arena-preview-section"><div className="shell-width arena-preview-grid"><div className="arena-intro"><div className="eyebrow eyebrow-gold"><span className="eyebrow-mark" />THE ARENA</div><h2>Questions for<br /><em>the whole game.</em></h2><p>Browse sports questions and editorial prompts. There is no account and no visitor profile.</p><Link className="button-primary" href="/arena">Explore The Arena <ArrowRight size={15} /></Link><div className="arena-activity"><Vote size={16} /><span>{POLLS.length} poll questions</span><i /><MessageCircle size={16} /><span>{DISCUSSION_PROMPTS.length} editorial prompts</span></div></div><div className="arena-poll-card"><div className="poll-card-top"><span className="poll-live"><i /> LOCAL POLL</span><span>THIS BROWSER ONLY</span></div><h3>{poll.question}</h3><p>Your choice stays in this browser; there are no shared poll totals.</p><div className="poll-preview-options">{poll.options.slice(0, 3).map((option) => <span key={option}>{option}</span>)}</div><Link href="/arena" className="poll-vote-link">Open poll questions <ArrowRight size={15} /></Link><span className="poll-question-number">?</span></div><div className="arena-discussion-teaser"><span className="discussion-label">EDITORIAL PROMPT · {prompt.category.toUpperCase()}</span><b>{prompt.title}</b><span>Static topic, not a live member discussion.</span><Link href="/arena">Browse discussion prompts <ArrowRight size={15} /></Link></div></div></section>
 
     <section className="section-block shell-width closing-cta"><div><div className="eyebrow"><span className="eyebrow-mark" />A WIDER VIEW</div><h2>There is always<br /><em>more in play.</em></h2></div><div><p>One continent, countless disciplines. Meet the athletes, stories and communities bringing African sport to life.</p><Link href="/countries" className="text-link">Explore the countries <ArrowDownRight size={16} /></Link></div></section>
   </>;
