@@ -1,1 +1,0 @@
-DROP TABLE `hub_member_profiles`;
